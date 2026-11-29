@@ -1,0 +1,50 @@
+  <!-- Request access -->
+  <section class="section paper ra">
+    <div class="wrap ra-grid">
+      <div class="ra-intro">
+        <p class="kicker">Request access</p>
+        <h1>Tell us a little about you.</h1>
+        <p class="lede">Patients, caregivers, clinicians, employers and health plans all start here. A member of the WoundEye team will reply by email with next steps.</p>
+        <div class="ra-note" role="note">
+          <p><strong>Please don&rsquo;t include health details or wound photos.</strong> This form is only for getting in touch.</p>
+          <p>If a wound is spreading, hot, smelly or leaking pus, or you have a fever, contact your clinician or seek urgent care now. In an emergency, call 911.</p>
+        </div>
+        <p class="small">Prefer email? Write to <a href="mailto:access@woundeye.com">access@woundeye.com</a>.</p>
+      </div>
+
+      <form class="ra-form" id="ra-form" name="request-access" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="request-access">
+        <p class="ra-hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset class="ra-who">
+          <legend>I am a&hellip;</legend>
+          <label><input type="radio" name="audience" value="Patient or caregiver" data-for="patient" required> Patient or caregiver</label>
+          <label><input type="radio" name="audience" value="Clinician or care team" data-for="clinician"> Clinician or care team</label>
+          <label><input type="radio" name="audience" value="Employer or health plan" data-for="organization"> Employer or health plan</label>
+          <label><input type="radio" name="audience" value="Something else" data-for="other"> Something else</label>
+        </fieldset>
+
+        <div class="ra-field">
+          <label for="ra-name">Your name</label>
+          <input id="ra-name" name="name" type="text" autocomplete="name" required>
+        </div>
+        <div class="ra-field">
+          <label for="ra-email">Email</label>
+          <input id="ra-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="ra-field ra-org">
+          <label for="ra-org">Organization <span class="ra-opt">(optional)</span></label>
+          <input id="ra-org" name="organization" type="text" autocomplete="organization">
+        </div>
+        <div class="ra-field">
+          <label for="ra-msg">How can we help? <span class="ra-opt">(optional)</span></label>
+          <textarea id="ra-msg" name="message" rows="4" aria-describedby="ra-msg-hint"></textarea>
+          <p class="ra-hint" id="ra-msg-hint">No health details, please.</p>
+        </div>
+        <label class="ra-consent"><input type="checkbox" name="consent" value="yes" required> I agree to be contacted by email about WoundEye.</label>
+
+        <button class="btn btn-ink" type="submit">Send request</button>
+        <div class="ra-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>

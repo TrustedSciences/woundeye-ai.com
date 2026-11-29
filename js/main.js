@@ -100,3 +100,66 @@ document.addEventListener('keydown', function (e) {
     d.classList.remove('open'); var b = d.querySelector('button'); b.setAttribute('aria-expanded', 'false'); b.focus();
   });
 });
+
+// Request access form: pre-select the audience from ?for=, send without leaving
+// the page, and fall back to email if the host can't receive form posts.
+(function () {
+  var form = document.getElementById('ra-form');
+  if (!form) return;
+  var status = form.querySelector('.ra-status');
+  var button = form.querySelector('button[type="submit"]');
+  var org = form.querySelector('.ra-org');
+
+  function syncOrg() {
+    var picked = form.querySelector('input[name="audience"]:checked');
+    // Patients rarely have an organization; tuck the field away for them.
+    org.hidden = !!picked && picked.getAttribute('data-for') === 'patient';
+  }
+  var match = /[?&]for=([a-z]+)/.exec(window.location.search);
+  if (match) {
+    var r = form.querySelector('input[data-for="' + match[1] + '"]');
+    if (r) r.checked = true;
+  }
+  syncOrg();
+  form.addEventListener('change', syncOrg);
+
+  function field(n) { var el = form.elements[n]; return el ? (el.value || '').trim() : ''; }
+  function audience() { var p = form.querySelector('input[name="audience"]:checked'); return p ? p.value : ''; }
+
+  function emailFallback() {
+    var body = 'I am a: ' + audience() + '\nName: ' + field('name') + '\nEmail: ' + field('email') +
+      (field('organization') ? '\nOrganization: ' + field('organization') : '') +
+      (field('message') ? '\n\n' + field('message') : '');
+    var href = 'mailto:access@woundeye.com?subject=' + encodeURIComponent('WoundEye access request') +
+      '&body=' + encodeURIComponent(body);
+    status.className = 'ra-status is-error';
+    status.innerHTML = '';
+    var p = document.createElement('p');
+    p.textContent = 'Sorry, your request couldn’t be sent from this page. ';
+    var a = document.createElement('a');
+    a.href = href; a.textContent = 'Send it by email instead';
+    p.appendChild(a); p.appendChild(document.createTextNode(' — your details are filled in.'));
+    status.appendChild(p);
+    button.disabled = false; button.textContent = 'Send request';
+  }
+
+  form.addEventListener('submit', function (e) {
+    if (!window.fetch || !window.URLSearchParams || !window.FormData) return; // plain post
+    e.preventDefault();
+    if (field('website')) return; // spam trap
+    button.disabled = true; button.textContent = 'Sending…';
+    status.className = 'ra-status'; status.textContent = '';
+    fetch(form.getAttribute('action'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      var done = document.createElement('div');
+      done.className = 'ra-done'; done.setAttribute('tabindex', '-1');
+      done.innerHTML = '<h2>Thank you.</h2><p>Your request has been sent. A member of the WoundEye team will reply by email with next steps.</p>';
+      form.replaceWith(done);
+      done.focus();
+    }).catch(emailFallback);
+  });
+})();

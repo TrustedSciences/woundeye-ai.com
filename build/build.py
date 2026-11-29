@@ -51,6 +51,10 @@ META = {
     'employers-health-plans': ('For employers and health plans | WoundEye',
                                'Two paths for the same wound: seen late at high cost, or seen the same day with WoundEye.',
                                'who', 'uses', True),
+    'request-access': ('Request access | WoundEye',
+                       'Tell us who you are and how to reach you. The WoundEye team will reply by email with next steps.',
+                       'request', 'main', False),
+    'thank-you': ('Thanks — request received | WoundEye', 'Your WoundEye access request has been sent.', None, 'main', False),
     'references': ('References | WoundEye', 'Sources for the figures used on the WoundEye site.', None, 'main', False),
     '404': ('Page not found | WoundEye', 'The page you were looking for has moved or does not exist.', None, None, False),
 }
@@ -100,7 +104,8 @@ def nav(current_key, slug):
       </div>
       <a href="/#why">Why it matters</a>
       <a href="/#faq">FAQ</a>
-      <a class="btn-ink" href="https://app.woundeye.com/">Sign in</a>
+      <a class="nav-signin" href="https://app.woundeye.com/">Sign in</a>
+{item('/request-access/', 'Request access', 'request').replace('<a ', '<a class="btn-ink" ', 1)}
     </nav>'''
 
 
@@ -168,11 +173,24 @@ def explore(exclude=None, home=False):
   </section>'''
 
 
-CTA = '''  <section class="cta-band">
+# Call to action at the foot of each page: (heading, button label, audience).
+# The audience pre-selects "I am a…" on the request form.
+CTAS = {
+    'patients-caregivers': ('Get a wound specialist&rsquo;s answer the same day.', 'Request access', 'patient'),
+    'clinicians': ('See how WoundEye fits your wound care workflow.', 'Request a walkthrough', 'clinician'),
+    'employers-health-plans': ('Catch wounds early across your population.', 'Talk to our team', 'organization'),
+}
+CTA_DEFAULT = ('Bring expert wound assessment to wherever the wound is.', 'Request access', None)
+
+
+def cta(slug):
+    head, label, who = CTAS.get(slug, CTA_DEFAULT)
+    href = '/request-access/' + ('?for=' + who if who else '')
+    return f'''  <section class="cta-band">
     <div class="wrap">
-      <h2>Bring expert wound assessment to wherever the wound is.</h2>
+      <h2>{head}</h2>
       <div class="btn-row">
-        <a class="btn btn-ink" href="mailto:access@woundeye.com">Request access</a>
+        <a class="btn btn-ink" href="{href}">{label}</a>
         <a class="btn btn-line" href="https://app.woundeye.com/">Sign in</a>
       </div>
     </div>
@@ -206,6 +224,7 @@ FOOTER = '''<footer class="site-footer">
       <div>
         <h4>Get started</h4>
         <ul>
+          <li><a href="/request-access/">Request access</a></li>
           <li><a href="https://app.woundeye.com/">Sign in</a></li>
           <li><a href="mailto:access@woundeye.com">access@woundeye.com</a></li>
           <li><a href="https://www.wounds-ai.com">Wound Solutions AI</a></li>
@@ -228,8 +247,10 @@ def build(slug):
     elif slug == '404':
         pass
     else:
-        tail = '' if slug == 'references' else '\n\n' + explore(exclude=slug) + '\n\n' + CTA
+        bare = slug in ('references', 'request-access', 'thank-you')
+        tail = '' if bare else '\n\n' + explore(exclude=slug) + '\n\n' + cta(slug)
         body = page_top(slug, back) + '\n' + body + tail
+    robots = '\n  <meta name="robots" content="noindex">' if slug in ('thank-you', '404') else ''
     scripts = ('<script src="/js/flow.js"></script>\n' if anim else '') + '<script src="/js/main.js"></script>'
     html = f'''<!DOCTYPE html>
 <html lang="en">
@@ -239,7 +260,7 @@ def build(slug):
   <title>{title}</title>
   <meta name="description" content="{desc}">
   <meta name="theme-color" content="#ECE3D1">
-  <link rel="canonical" href="{url}">
+  <link rel="canonical" href="{url}">{robots}
   <link rel="icon" href="/images/logo.png" type="image/png">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
@@ -309,7 +330,7 @@ def relative(html, depth):
 
 
 def sitemap():
-    urls = [SITE + '/'] + [SITE + '/' + s + '/' for s in META if s not in ('home', '404')]
+    urls = [SITE + '/'] + [SITE + '/' + s + '/' for s in META if s not in ('home', '404', 'thank-you')]
     body = ''.join('  <url><loc>%s</loc></url>\n' % u for u in urls)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + '</urlset>\n')

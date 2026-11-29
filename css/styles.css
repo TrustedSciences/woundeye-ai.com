@@ -212,7 +212,7 @@ p { margin: 0 0 1em; }
 
 /* Footer */
 .site-footer { background: var(--ink); color: #C8C1B1; padding: 3rem 0 2rem; font-family: var(--sans); font-size: .92rem; }
-.foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(2, minmax(0, 1fr)); gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #3A4762; }
+.foot-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 2rem; padding-bottom: 2rem; border-bottom: 1px solid #3A4762; }
 .site-footer .brand { color: #F7F2E8; }
 .site-footer .brand-name em { color: #CFC7B6; }
 .foot-grid h4 { font-family: var(--serif); font-weight: 400; font-style: italic; font-size: 1rem; color: #F7F2E8; margin-bottom: .6rem; }
@@ -221,7 +221,8 @@ p { margin: 0 0 1em; }
 .foot-grid a { color: #E9E1D0; text-decoration: none; }
 .foot-grid a:hover { text-decoration: underline; color: #fff; }
 .foot-legal { padding-top: 1.25rem; font-size: .82rem; line-height: 1.55; max-width: 60rem; }
-@media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
+@media (max-width: 960px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .foot-grid { grid-template-columns: 1fr; } }
 
 .mt-1 { margin-top: 1rem; }
 .mt-2 { margin-top: 2rem; }
@@ -857,3 +858,40 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 /* Use-case pages: first section sits right under the page-top bar */
 .page-top + section.section { padding-top: clamp(2rem, 4vw, 3rem); }
 .fc-plate img { height: 12rem; max-height: 12rem; width: auto; }
+
+/* ---- Request access form ---- */
+.nav > a.nav-signin { margin-left: .2rem; }
+.ra h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); margin-bottom: 1rem; }
+.ra-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+@media (max-width: 860px) { .ra-grid { grid-template-columns: 1fr; } }
+.ra-note { border-left: 3px solid var(--red); background: var(--sand); padding: .9rem 1.1rem; margin: 1.5rem 0; font-family: var(--sans); font-size: .95rem; line-height: 1.5; }
+.ra-note p:last-child { margin-bottom: 0; }
+.ra-form { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: clamp(1.25rem, 3vw, 2rem); font-family: var(--sans); font-size: 1rem; }
+.ra-form fieldset { border: 0; margin: 0 0 1.25rem; padding: 0; }
+.ra-form legend, .ra-field label { font-weight: 700; color: var(--ink); margin-bottom: .45rem; display: block; padding: 0; }
+.ra-who { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.ra-who legend { grid-column: 1 / -1; }
+@media (max-width: 480px) { .ra-who { grid-template-columns: 1fr; } }
+.ra-who label { display: flex; align-items: center; gap: .55rem; border: 1.5px solid var(--rule); border-radius: 3px; padding: .7rem .8rem; cursor: pointer; line-height: 1.3; }
+.ra-who label:hover { border-color: var(--ink-2); }
+.ra-who label:has(input:checked) { border-color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 1px var(--ink); }
+.ra-who input, .ra-consent input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--ink); flex: none; }
+.ra-field { margin-bottom: 1.1rem; }
+.ra-field[hidden] { display: none; }
+.ra-field input, .ra-field textarea { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid #8C8270; border-radius: 3px; padding: .7rem .8rem; }
+.ra-field textarea { resize: vertical; min-height: 6rem; }
+.ra-field input:focus-visible, .ra-field textarea:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+.ra-opt { font-weight: 400; color: var(--ink-2); }
+.ra-hint { font-size: .875rem; color: var(--ink-2); margin: .35rem 0 0; }
+.ra-consent { display: flex; align-items: flex-start; gap: .6rem; margin: .4rem 0 1.4rem; line-height: 1.4; cursor: pointer; }
+.ra-consent input { margin-top: .12rem; }
+.ra-form .btn { width: 100%; }
+.ra-form .btn:disabled { opacity: .7; cursor: wait; }
+.ra-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.ra-status:empty { display: none; }
+.ra-status { margin-top: 1rem; }
+.ra-status.is-error { border-left: 3px solid var(--red); background: var(--sand); padding: .8rem 1rem; }
+.ra-status p { margin: 0; }
+.ra-done { background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 2rem; }
+.ra-done:focus { outline: none; }
+.ra-done h2 { margin-bottom: .6rem; }
