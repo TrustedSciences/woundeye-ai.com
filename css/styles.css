@@ -1187,3 +1187,8 @@ main > .page-top { scroll-snap-align: start; }
 .section.explore-photo { background: #1B2433; }
 .explore-bg { opacity: .42; object-position: 50% 62%; filter: saturate(.8); }
 .explore-photo::before { background: linear-gradient(180deg, rgba(27,36,51,.55) 0%, rgba(27,36,51,.25) 40%, rgba(27,36,51,.35) 100%); }
+
+/* Explore cards fade in one by one over the full photo, out together, and repeat (main.js) */
+.explore-photo.js-cards .feature-card { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.explore-photo.js-cards .feature-card.is-in { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .explore-photo.js-cards .feature-card { opacity: 1; pointer-events: auto; transition: none; } }
