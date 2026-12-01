@@ -273,7 +273,7 @@ def build(slug):
   <meta property="og:image" content="{SITE}/images/share-card.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Two people on a park bench under autumn trees">
+  <meta property="og:image:alt" content="WoundEye — Catch it early. Heal it sooner. Two people on a park bench under autumn trees.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WoundEye">
   <meta name="twitter:card" content="summary_large_image">
