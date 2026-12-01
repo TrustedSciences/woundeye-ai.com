@@ -265,7 +265,7 @@ def build(slug):
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="{desc}">
-  <meta name="theme-color" content="#ECE3D1">
+  <meta name="theme-color" content="#1B2433">
   <link rel="canonical" href="{url}">{robots}
   <link rel="icon" href="/images/logo.png" type="image/png">
   <meta property="og:title" content="{title}">

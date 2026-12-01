@@ -1111,3 +1111,32 @@ main > section, main > .built-for-band { scroll-snap-align: start; }
   #mortality.fit .band-img { object-position: 28% 38%; }
 }
 @media (min-width: 1000px) { .photo-band.fit .band-body { width: 100%; } }
+
+/* ---- Dark header (site ink, slightly see-through) ---- */
+.site-header, .page-home .site-header.is-solid { background: rgba(27,36,51,.9); -webkit-backdrop-filter: blur(12px) saturate(1.15); backdrop-filter: blur(12px) saturate(1.15); border-bottom-color: rgba(255,255,255,.08); }
+.site-header .brand { color: #fff; }
+.site-header .brand-name em { color: #E9E1D0; }
+.site-header .nav > a:not(.btn-ink), .site-header .nav-drop > button { color: rgba(255,255,255,.9); }
+.site-header .nav > a:not(.btn-ink):hover, .site-header .nav-drop > button:hover { background: rgba(255,255,255,.1); color: #fff; }
+.site-header .nav > a[aria-current="page"], .site-header .nav-drop.current > button { box-shadow: inset 0 -2px 0 #F3E6CF; color: #fff; }
+.site-header .nav > a.btn-ink { background: #F7F2E8; color: var(--ink); font-weight: 700; border-radius: 999px; padding: .6rem 1.25rem; }
+.site-header .nav > a.btn-ink:hover { background: #fff; color: var(--ink); }
+.site-header .nav-toggle { color: #fff; border-color: rgba(255,255,255,.7); border-radius: 999px; }
+.site-header .head-cta { background: #F7F2E8; color: var(--ink); }
+.site-header .drop-panel { background: #1B2433; border-color: rgba(255,255,255,.12); box-shadow: 0 18px 40px -20px rgba(0,0,0,.6); }
+.site-header .drop-panel a { color: rgba(255,255,255,.9); }
+.site-header .drop-panel a:hover { background: rgba(255,255,255,.1); color: #fff; }
+.site-header :focus-visible { outline-color: #F3E6CF; }
+@media (max-width: 1080px) {
+  .site-header .nav { background: #1B2433; border-bottom-color: rgba(255,255,255,.1); }
+  .site-header .nav > a:not(.btn-ink), .page-home .site-header:not(.is-solid) .nav.open > a:not(.btn-ink) { color: rgba(255,255,255,.92); border-bottom-color: rgba(255,255,255,.1); }
+  .site-header .nav-drop > button { color: rgba(255,255,255,.92); }
+  .site-header .nav > a[aria-current="page"], .site-header .nav-drop.current > button { box-shadow: none; }
+}
+/* The "Return to…" bar is the first snap point on inner pages, so they open at the very top */
+main > .page-top { scroll-snap-align: start; }
+/* Header: a touch more solid so it reads navy over light sections too */
+.site-header, .page-home .site-header.is-solid { background: rgba(27,36,51,.96); }
+.site-header .drop-panel .drop-all { border-top-color: rgba(255,255,255,.14); color: rgba(255,255,255,.75); }
+@media (max-width: 1080px) { .site-header .nav-drop { border-bottom-color: rgba(255,255,255,.1); } .site-header .drop-panel { border: 0; box-shadow: none; } }
+@media (max-width: 1080px) { .site-header .nav-drop > button { border-bottom-color: rgba(255,255,255,.1); } }
