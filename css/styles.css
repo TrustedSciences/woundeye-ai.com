@@ -1140,3 +1140,17 @@ main > .page-top { scroll-snap-align: start; }
 .site-header .drop-panel .drop-all { border-top-color: rgba(255,255,255,.14); color: rgba(255,255,255,.75); }
 @media (max-width: 1080px) { .site-header .nav-drop { border-bottom-color: rgba(255,255,255,.1); } .site-header .drop-panel { border: 0; box-shadow: none; } }
 @media (max-width: 1080px) { .site-header .nav-drop > button { border-bottom-color: rgba(255,255,255,.1); } }
+
+/* ---- Dark navy: partner + FAQ ---- */
+.section.ink + .section.ink { border-top: 1px solid rgba(255,255,255,.08); }
+.section.ink .pull { color: #fff; border-left-color: #F3E6CF; }
+.section.ink .sequence li { border-color: rgba(255,255,255,.7); color: #fff; }
+.section.ink .sequence li + li::before { color: rgba(255,255,255,.6); }
+.section.ink .small { color: rgba(255,255,255,.75); }
+.section.ink .faq { border-top-color: rgba(255,255,255,.6); }
+.section.ink .faq details { border-bottom-color: rgba(255,255,255,.16); }
+.section.ink .faq summary { color: #fff; }
+.section.ink .faq summary::after { color: rgba(255,255,255,.7); }
+.section.ink .faq details p, .section.ink .faq details ul { color: rgba(255,255,255,.82); }
+.section.ink .faq details p strong { color: #fff; }
+.section.ink .faq summary:focus-visible { outline-color: #F3E6CF; }
