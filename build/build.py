@@ -158,6 +158,11 @@ def explore(exclude=None, home=False):
     <img class="explore-bg" src="/images/forest-path-1400.webp" srcset="/images/forest-path-800.webp 800w, /images/forest-path-1400.webp 1400w, /images/forest-path-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1347" loading="lazy">'''
           if home else '')
     cls = 'section explore explore-photo' if home else 'section explore'
+    # The home page already lists the audiences in the band under the opening photo.
+    built = '' if home else f'''      <p class="uc-cards-head">Built for</p>
+      <div class="uc-cards">
+{ucs}
+      </div>'''
     return f'''  <section class="{cls}" id="explore">{bg}
     <div class="wrap">
       <div class="section-head">
@@ -169,10 +174,7 @@ def explore(exclude=None, home=False):
       <div class="feature-grid">
 {feats}
       </div>
-      <p class="uc-cards-head">Built for</p>
-      <div class="uc-cards">
-{ucs}
-      </div>
+{built}
     </div>
   </section>'''
 

@@ -1045,3 +1045,11 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 .explore-photo .uc-card { color: #fff; border-top-color: rgba(255,255,255,.7); }
 .explore-photo .uc-text { color: rgba(255,255,255,.82); }
 .explore-photo .uc-card .fc-more { color: #F3E6CF; }
+.explore-photo .section-head { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: end; }
+.explore-photo .section-head .lede { margin: 0; }
+.explore-photo .feature-grid { margin-top: 2.25rem; }
+.section.explore-photo { padding: clamp(4rem, 7vw, 5.5rem) 0; }
+/* Lighter, more see-through forest */
+.section.explore-photo { background: #3E5F66; }
+.explore-bg { opacity: .32; }
+.explore-photo::before { background: linear-gradient(180deg, rgba(40,64,70,.25) 0%, rgba(40,64,70,.1) 50%, rgba(40,64,70,.3) 100%); }
