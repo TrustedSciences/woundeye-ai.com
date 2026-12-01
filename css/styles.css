@@ -1005,3 +1005,13 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
   .band-head { margin-top: -3.5rem; position: relative; }
 }
 .band-head h2 { margin-bottom: 1rem; }
+/* Leave room for the sticky menu bar so it never sits over the faces */
+.photo-band .band-img { top: 4.5rem; height: calc(100% - 4.5rem); object-position: 40% 15%; }
+.band-photo { min-height: calc(min(92vh, 62vw) + 4.5rem); }
+.band-photo::after { content: ""; position: absolute; left: 0; right: 0; top: 4.5rem; height: 5rem; z-index: -1; background: linear-gradient(180deg, #1E1A17 0%, rgba(30,26,23,0) 100%); pointer-events: none; }
+#mortality { scroll-margin-top: 0; }
+@media (max-width: 700px) {
+  .band-photo { min-height: 0; padding-top: 4.5rem; }
+  .photo-band .band-img { top: auto; height: 72vw; }
+  .band-photo::after { top: 4.5rem; height: 3rem; }
+}
