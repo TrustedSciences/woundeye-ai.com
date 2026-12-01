@@ -1031,3 +1031,17 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 @media (max-width: 960px) { .photo-band .pathway { border-left-color: rgba(255,255,255,.45); margin-top: 2rem; } }
 #why .band-img { object-position: 50% 100%; }
 @media (max-width: 700px) { #why .band-photo { min-height: 0; } #why .band-img { object-position: 55% 30%; } }
+
+/* ---- Explore section (home) over the subdued forest-path photo ---- */
+.section.explore-photo { position: relative; isolation: isolate; overflow: hidden; background: #0F1A1E; border-bottom: 0; padding: clamp(5rem, 9vw, 7.5rem) 0; }
+.explore-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; z-index: -2; opacity: .5; }
+.explore-photo::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(15,26,30,.55) 0%, rgba(15,26,30,.35) 45%, rgba(15,26,30,.6) 100%); }
+.explore-photo .section-head .kicker { color: #F3E6CF; font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+.explore-photo h2 { color: #fff; font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.06; letter-spacing: -.015em; text-shadow: 0 1px 18px rgba(0,0,0,.35); }
+.explore-photo .section-head .lede { color: rgba(255,255,255,.88); font: 400 clamp(1.02rem, 1.4vw, 1.15rem)/1.65 var(--sans); }
+.explore-photo .feature-grid > * { box-shadow: 0 24px 50px -28px rgba(0,0,0,.7); }
+.explore-photo .uc-cards-head { color: #F3E6CF; }
+.explore-photo .uc-card { color: #fff; border-top-color: rgba(255,255,255,.7); }
+.explore-photo .uc-text { color: rgba(255,255,255,.82); }
+.explore-photo .uc-card .fc-more { color: #F3E6CF; }

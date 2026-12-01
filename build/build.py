@@ -154,7 +154,11 @@ def explore(exclude=None, home=False):
             if home else '<p class="kicker">Keep exploring</p>\n          <h2>More about WoundEye</h2>')
     lede = ('<p class="lede">Each one has its own page — open the one you need, then come straight back.</p>'
             if home else '')
-    return f'''  <section class="section explore" id="explore">
+    bg = ('''
+    <img class="explore-bg" src="/images/forest-path-1400.webp" srcset="/images/forest-path-800.webp 800w, /images/forest-path-1400.webp 1400w, /images/forest-path-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1347" loading="lazy">'''
+          if home else '')
+    cls = 'section explore explore-photo' if home else 'section explore'
+    return f'''  <section class="{cls}" id="explore">{bg}
     <div class="wrap">
       <div class="section-head">
         <div>
