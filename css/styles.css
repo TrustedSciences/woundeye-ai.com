@@ -1154,3 +1154,41 @@ main > .page-top { scroll-snap-align: start; }
 .section.ink .faq details p, .section.ink .faq details ul { color: rgba(255,255,255,.82); }
 .section.ink .faq details p strong { color: #fff; }
 .section.ink .faq summary:focus-visible { outline-color: #F3E6CF; }
+
+/* Care photo under the three Explore cards: middle-card width, softly feathered and toned
+   so it sits in the forest scene rather than looking pasted on */
+.explore-care { position: relative; width: calc((100% - 3rem) / 3); margin: 2.5rem auto 0; aspect-ratio: 4 / 3; }
+.explore-care img { width: 100%; height: 100%; object-fit: cover; display: block;
+  filter: saturate(.78) sepia(.12) contrast(.96) brightness(.97);
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); }
+.explore-care::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); }
+@media (max-width: 900px) { .explore-care { width: 100%; max-width: 30rem; } }
+.explore-care img, .explore-care::after {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
+  mask-composite: intersect; }
+.explore-care { margin-top: 1.75rem; }
+/* Bigger care photo (35% larger than a card) */
+.explore-care { width: calc((100% - 3rem) / 3 * 1.35); margin-top: 2rem; }
+/* Feathered cards: soft edges that melt into the forest instead of hard boxes */
+.explore-photo .feature-card { border-color: transparent; box-shadow: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-composite: intersect; }
+.explore-photo .feature-grid > * { box-shadow: none; }
+@media (max-width: 900px) { .explore-care { width: 100%; max-width: 34rem; } }
+/* Explore background: the clinician-and-patient photo, subdued under navy */
+.section.explore-photo { background: #1B2433; }
+.explore-bg { opacity: .42; object-position: 50% 62%; filter: saturate(.8); }
+.explore-photo::before { background: linear-gradient(180deg, rgba(27,36,51,.55) 0%, rgba(27,36,51,.25) 40%, rgba(27,36,51,.35) 100%); }
+
+/* Explore cards fade in one by one over the full photo, out together, and repeat (main.js) */
+.explore-photo.js-cards .feature-card { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.explore-photo.js-cards .feature-card.is-in { opacity: 1; pointer-events: auto; }
+@media (prefers-reduced-motion: reduce) { .explore-photo.js-cards .feature-card { opacity: 1; pointer-events: auto; transition: none; } }

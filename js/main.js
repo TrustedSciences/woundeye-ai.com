@@ -215,3 +215,43 @@ document.addEventListener('keydown', function (e) {
   if (reduce.addEventListener) { reduce.addEventListener('change', onScroll); wide.addEventListener('change', onScroll); }
   update();
 })();
+
+// Explore cards (home): start on the full photo, fade the cards in one by one,
+// hold, fade them all out, wait 1.5 s on the photo, repeat. Runs only while on
+// screen, pauses while a card is hovered or focused, off with reduced motion.
+(function () {
+  var section = document.querySelector('.explore-photo');
+  if (!section || !('IntersectionObserver' in window)) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cards = [].slice.call(section.querySelectorAll('.feature-card'));
+  if (!cards.length) return;
+  section.classList.add('js-cards');
+  var FADE = 900, STAGGER = 650, HOLD = 6000, GAP = 1500;
+  var timers = [], running = false, paused = false;
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function show(all) { cards.forEach(function (c) { c.classList.toggle('is-in', all); }); }
+  function cycle() {
+    clear();
+    show(false);
+    later(function () {                       // full photo for 1.5 s
+      cards.forEach(function (c, i) { later(function () { c.classList.add('is-in'); }, i * STAGGER); });
+      later(fadeOut, (cards.length - 1) * STAGGER + FADE + HOLD);
+    }, GAP);
+  }
+  function fadeOut() {
+    if (paused) { later(fadeOut, 1000); return; }
+    show(false);
+    later(cycle, FADE);
+  }
+  section.addEventListener('mouseenter', function () { paused = true; });
+  section.addEventListener('mouseleave', function () { paused = false; });
+  section.addEventListener('focusin', function () { paused = true; show(true); });
+  section.addEventListener('focusout', function () { paused = false; });
+  new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting && !running) { running = true; cycle(); }
+      else if (!e.isIntersecting && running) { running = false; clear(); show(false); }
+    });
+  }, { threshold: 0.35 }).observe(section);
+})();

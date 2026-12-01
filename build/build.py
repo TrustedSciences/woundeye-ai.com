@@ -155,7 +155,7 @@ def explore(exclude=None, home=False):
     lede = ('<p class="lede">Each one has its own page — open the one you need, then come straight back.</p>'
             if home else '')
     bg = ('''
-    <img class="explore-bg" src="/images/forest-path-1400.webp" srcset="/images/forest-path-800.webp 800w, /images/forest-path-1400.webp 1400w, /images/forest-path-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1347" loading="lazy">'''
+    <img class="explore-bg" src="/images/care-hands-bg-1400.webp" srcset="/images/care-hands-bg-800.webp 800w, /images/care-hands-bg-1400.webp 1400w, /images/care-hands-bg-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" loading="lazy">'''
           if home else '')
     cls = 'section explore explore-photo' if home else 'section explore'
     # The home page already lists the audiences in the band under the opening photo.
