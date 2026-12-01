@@ -1183,3 +1183,7 @@ main > .page-top { scroll-snap-align: start; }
   mask-composite: intersect; }
 .explore-photo .feature-grid > * { box-shadow: none; }
 @media (max-width: 900px) { .explore-care { width: 100%; max-width: 34rem; } }
+/* Explore background: the clinician-and-patient photo, subdued under navy */
+.section.explore-photo { background: #1B2433; }
+.explore-bg { opacity: .42; object-position: 50% 62%; filter: saturate(.8); }
+.explore-photo::before { background: linear-gradient(180deg, rgba(27,36,51,.55) 0%, rgba(27,36,51,.25) 40%, rgba(27,36,51,.35) 100%); }
