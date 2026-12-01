@@ -280,7 +280,10 @@ def build(slug):
       <img src="/images/logo.png" alt="" width="32" height="32">
       <span class="brand-name">Wound<em>Eye</em></span>
     </a>
-    <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <div class="head-right">
+      <a class="head-cta" href="/request-access/">Request access</a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    </div>
 {nav(key, slug)}
   </div>
 </header>
