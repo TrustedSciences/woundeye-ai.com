@@ -572,7 +572,7 @@ sup.fn a:hover { text-decoration: underline; }
 /* ---------- Home: the flow visual snaps into place under the menu ---------- */
 .flow-intro .flow { scroll-margin-top: calc(4.5rem + 1rem); }
 /* Home: every section after the flow also snaps under the menu */
-main > .hero ~ section:not(.flow-intro) { scroll-margin-top: calc(4.5rem + 1px); }
+main > .hero ~ section:not(.flow-intro) { scroll-margin-top: 0; }
 .flow-we .flow-counts { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .flow-wr .flow-counts { grid-template-columns: repeat(2, minmax(0,1fr)); }
 .flow-title { font-size: 1.5rem; font-weight: 400; margin-bottom: 1rem; }
@@ -1009,7 +1009,7 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 .photo-band .band-img { top: 4.5rem; height: calc(100% - 4.5rem); object-position: 40% 15%; }
 .band-photo { min-height: calc(min(92vh, 62vw) + 4.5rem); }
 .band-photo::after { content: ""; position: absolute; left: 0; right: 0; top: 4.5rem; height: 5rem; z-index: -1; background: linear-gradient(180deg, #1E1A17 0%, rgba(30,26,23,0) 100%); pointer-events: none; }
-#mortality { scroll-margin-top: 0; }
+#mortality { scroll-margin-top: -4.5rem; }
 @media (max-width: 700px) {
   .band-photo { min-height: 0; padding-top: 4.5rem; }
   .photo-band .band-img { top: auto; height: 72vw; }
@@ -1017,7 +1017,7 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 }
 
 /* "Why wound care can't wait" over the embrace photo */
-#why { scroll-margin-top: 0; }
+#why { scroll-margin-top: -4.5rem; }
 #why .band-img { object-position: 50% 20%; }
 @media (max-width: 700px) { #why .band-img { object-position: 55% 20%; } }
 .photo-band .pathway { border-top-color: rgba(255,255,255,.45); margin-top: 3.25rem; }
@@ -1054,3 +1054,12 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 .explore-bg { opacity: .32; }
 .explore-photo::before { background: linear-gradient(180deg, rgba(40,64,70,.25) 0%, rgba(40,64,70,.1) 50%, rgba(40,64,70,.3) 100%); }
 .security-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
+
+/* ---- Section snapping ----
+   "proximity" settles on a section's top when you stop scrolling near it,
+   but never traps you inside a section taller than the screen. */
+html { scroll-snap-type: y proximity; scroll-padding-top: 4.5rem; }
+main > section, main > .built-for-band { scroll-snap-align: start; }
+.site-footer { scroll-snap-align: end; }
+.hero.hero-lp { scroll-margin-top: -4.5rem; } /* the menu floats over the photo */
+@media (prefers-reduced-motion: reduce) { html { scroll-snap-type: none; } }
