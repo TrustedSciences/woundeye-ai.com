@@ -179,3 +179,39 @@ document.addEventListener('keydown', function (e) {
   if (toggle) toggle.addEventListener('click', update);
   update();
 })();
+
+// Parallax: background photos drift slightly slower than the page.
+// Desktop only, and off when the visitor prefers reduced motion.
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var wide = window.matchMedia('(min-width: 1000px)');
+  var hero = document.querySelector('.hero-lp .hero-img');
+  var drifts = [].slice.call(document.querySelectorAll('.explore-bg, .photo-band.fit .band-img'));
+  if (!hero && !drifts.length) return;
+  var ticking = false;
+  function clear() {
+    if (hero) hero.style.removeProperty('--py');
+    drifts.forEach(function (img) { img.style.removeProperty('--py'); });
+  }
+  function update() {
+    ticking = false;
+    if (reduce.matches || !wide.matches) { clear(); return; }
+    var vh = window.innerHeight;
+    if (hero) {
+      var y = Math.min(window.scrollY, vh * 1.2);
+      hero.style.setProperty('--py', (y * 0.3).toFixed(1) + 'px');
+    }
+    drifts.forEach(function (img) {
+      var r = img.parentElement.closest('section').getBoundingClientRect();
+      if (r.bottom < 0 || r.top > vh) return;
+      // -1 when the section enters at the bottom, +1 as it leaves at the top
+      var t = ((vh - r.top) / (vh + r.height)) * 2 - 1;
+      img.style.setProperty('--py', (t * 40).toFixed(1) + 'px');
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; window.requestAnimationFrame(update); } }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  if (reduce.addEventListener) { reduce.addEventListener('change', onScroll); wide.addEventListener('change', onScroll); }
+  update();
+})();
