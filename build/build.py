@@ -270,7 +270,14 @@ def build(slug):
   <link rel="icon" href="/images/logo.png" type="image/png">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="{SITE}/images/photo-hero-feet.webp">
+  <meta property="og:image" content="{SITE}/images/share-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two people on a park bench under autumn trees">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WoundEye">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="{SITE}/images/share-card.jpg">
   <meta property="og:url" content="{url}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
