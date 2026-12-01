@@ -1053,3 +1053,4 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
 .section.explore-photo { background: #3E5F66; }
 .explore-bg { opacity: .32; }
 .explore-photo::before { background: linear-gradient(180deg, rgba(40,64,70,.25) 0%, rgba(40,64,70,.1) 50%, rgba(40,64,70,.3) 100%); }
+.security-head { margin-bottom: clamp(2rem, 4vw, 3rem); }
