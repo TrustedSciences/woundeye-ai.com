@@ -312,6 +312,7 @@ def build(slug):
     return out
 
 
+SRCSET = re.compile(r'(\bsrcset=")([^"]*)"')
 ROOT_PATH = re.compile(r'(\b(?:href|src)=")/(?!/)([^"]*)"')
 
 
@@ -326,7 +327,14 @@ def relative(html, depth):
         elif path.startswith('#'):
             path = './' + path
         return m.group(1) + path + '"'
-    return ROOT_PATH.sub(fix, html)
+    html = ROOT_PATH.sub(fix, html)
+
+    def fix_set(m):
+        # srcset="/a.webp 800w, /b.webp 1400w" -> each path made relative
+        items = [i.strip() for i in m.group(2).split(',')]
+        items = [prefix + i[1:] if i.startswith('/') and not i.startswith('//') else i for i in items]
+        return m.group(1) + ', '.join(items) + '"'
+    return SRCSET.sub(fix_set, html)
 
 
 def sitemap():

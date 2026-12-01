@@ -163,3 +163,19 @@ document.addEventListener('keydown', function (e) {
     }).catch(emailFallback);
   });
 })();
+
+// Home page: header floats over the photo, turns solid after the hero or when the menu opens
+(function () {
+  var header = document.querySelector('.page-home .site-header');
+  var hero = document.querySelector('.hero-lp');
+  if (!header || !hero) return;
+  function update() {
+    var past = hero.getBoundingClientRect().bottom <= header.offsetHeight + 1;
+    var open = nav && nav.classList.contains('open');
+    header.classList.toggle('is-solid', past || open);
+  }
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  if (toggle) toggle.addEventListener('click', update);
+  update();
+})();

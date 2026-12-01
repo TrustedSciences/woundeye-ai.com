@@ -50,18 +50,22 @@
 
 <main id="main">
   <!-- Hero -->
-  <section class="hero photo-hero hero-v2">
-    <img class="hero-img" src="images/photo-hero-feet.webp" alt="" width="1600" height="1196">
-    <div class="wrap hero-v2-grid">
-      <div class="hero-copy">
-        <p class="hero-logo" aria-label="WoundEye"><span>Wound<em>Eye</em></span></p>
-        <p class="kicker">Same-day human decision support</p>
-        <h1>Catch it early.<br> Heal it sooner.</h1>
-        <p class="hero-sub">Photograph a wound at home. A qualified clinician reviews it and sends structured, plain-language guidance back to your phone — the same day.</p>
-        <div class="btn-row">
-          <a class="btn btn-light" href="request-access/">Request access</a>
-          <a class="btn btn-ghost" href="how-it-works/">See how it works</a>
-        </div>
+  <section class="hero hero-lp">
+    <img class="hero-img" src="images/hero-autumn-1400.webp" srcset="images/hero-autumn-800.webp 800w, images/hero-autumn-1400.webp 1400w, images/hero-autumn-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" fetchpriority="high">
+    <div class="wrap hero-lp-copy">
+      <p class="hero-eyebrow">Same-day human decision support</p>
+      <h1>Catch it early.<br> Heal it sooner.</h1>
+      <p class="hero-tagline">From your mobile to a clinician&rsquo;s answer</p>
+      <p class="hero-body">Photograph a wound at home. A qualified clinician reviews it and sends structured, plain-language guidance back to your phone &mdash; the same day.</p>
+      <div class="btn-row">
+        <a class="btn btn-pill btn-cream" href="request-access/">Request access</a>
+        <a class="btn btn-pill btn-glass" href="how-it-works/">See how it works</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="built-for-band">
+    <div class="wrap">
         <div class="built-for" id="use-cases">
           <p>Built for</p>
           <ul>
@@ -70,42 +74,8 @@
             <li><a href="employers-health-plans/">Employers &amp; health plans</a></li>
           </ul>
         </div>
-        <ul class="hero-tags">
-          <li>Every wound assessed by a clinician</li>
-          <li>FHIR R4 export</li>
-          <li>iOS · Android · Web</li>
-        </ul>
-      </div>
-
-      <div class="hero-stage" aria-label="The WoundEye app: photo capture, body-map pin and clinician-reviewed guidance">
-        <div class="phone stage-back"><img src="images/screen-carer-home.jpg" alt="Carer home screen with a button to add a wound photo" width="562" height="1218"></div>
-        <div class="phone stage-front"><img src="images/screen-assessment-summary.jpg" alt="Assessment summary reviewed and confirmed by the care team, with print, email and consultation buttons" width="562" height="1218"></div>
-
-        <div class="float-card card-map">
-          <img src="images/map-heel-sole.jpg" alt="" width="314" height="626">
-          <div>
-            <span class="fc-label">Wound site</span>
-            <span class="fc-pill">Selected: Lt Heel</span>
-          </div>
-        </div>
-
-        <div class="float-card card-review">
-          <span class="fc-check" aria-hidden="true">✓</span>
-          <div>
-            <strong>Reviewed by a clinician</strong>
-            <span>Guidance returned the same day</span>
-          </div>
-        </div>
-
-        <ol class="float-card card-flow" aria-label="How it works">
-          <li><span>1</span>Photo</li>
-          <li><span>2</span>Pin site</li>
-          <li><span>3</span>Review</li>
-          <li><span>4</span>Guidance</li>
-        </ol>
-      </div>
     </div>
-  </section>
+  </div>
 
   <!-- Stats -->
   <section class="stats-band" aria-label="The scale of the problem">
