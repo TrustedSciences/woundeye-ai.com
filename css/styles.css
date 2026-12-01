@@ -1015,3 +1015,19 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
   .photo-band .band-img { top: auto; height: 72vw; }
   .band-photo::after { top: 4.5rem; height: 3rem; }
 }
+
+/* "Why wound care can't wait" over the embrace photo */
+#why { scroll-margin-top: 0; }
+#why .band-img { object-position: 50% 20%; }
+@media (max-width: 700px) { #why .band-img { object-position: 55% 20%; } }
+.photo-band .pathway { border-top-color: rgba(255,255,255,.45); margin-top: 3.25rem; }
+.photo-band .pathway li + li { border-left-color: rgba(255,255,255,.18); }
+.photo-band .pathway li::before { background: #1E1A17; border-color: #F7F2E8; }
+.photo-band .pathway li:last-child::before { background: #D2654E; border-color: #D2654E; }
+.photo-band .pathway .stage { color: rgba(255,255,255,.6); }
+.photo-band .pathway h3 { color: #fff; }
+.photo-band .pathway p { color: rgba(255,255,255,.82); }
+.photo-band .pathway .window { color: #F3E6CF; }
+@media (max-width: 960px) { .photo-band .pathway { border-left-color: rgba(255,255,255,.45); margin-top: 2rem; } }
+#why .band-img { object-position: 50% 100%; }
+@media (max-width: 700px) { #why .band-photo { min-height: 0; } #why .band-img { object-position: 55% 30%; } }
