@@ -1192,3 +1192,4 @@ main > .page-top { scroll-snap-align: start; }
 .explore-photo.js-cards .feature-card { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
 .explore-photo.js-cards .feature-card.is-in { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .explore-photo.js-cards .feature-card { opacity: 1; pointer-events: auto; transition: none; } }
+.foot-legal a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: rgba(255,255,255,.4); } .foot-legal a:hover { color: #fff; text-decoration-color: #fff; }
