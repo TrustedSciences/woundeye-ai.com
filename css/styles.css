@@ -1173,3 +1173,13 @@ main > .page-top { scroll-snap-align: start; }
   mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
   mask-composite: intersect; }
 .explore-care { margin-top: 1.75rem; }
+/* Bigger care photo (35% larger than a card) */
+.explore-care { width: calc((100% - 3rem) / 3 * 1.35); margin-top: 2rem; }
+/* Feathered cards: soft edges that melt into the forest instead of hard boxes */
+.explore-photo .feature-card { border-color: transparent; box-shadow: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
+  mask-composite: intersect; }
+.explore-photo .feature-grid > * { box-shadow: none; }
+@media (max-width: 900px) { .explore-care { width: 100%; max-width: 34rem; } }
