@@ -964,3 +964,44 @@ section > .source-note.wrap { margin-top: -2rem; margin-bottom: 2.5rem; display:
   .nav-toggle { padding: .4rem .65rem; font-size: .88rem; }
 }
 @media (max-width: 350px) { .head-cta { display: none; } .nav > a.btn-ink { display: block; } }
+
+/* ---- Photo band: "As serious as cancer" over the family-and-nurse photo ---- */
+.chart-key i.k-foot { background: var(--ink); }
+.chart-key i.k-cancer { background: var(--rule); }
+.section.photo-band { position: relative; background: #1E1A17; color: #fff; border-bottom: 0; padding: 0 0 clamp(3.5rem, 7vw, 6rem); }
+.band-photo { position: relative; isolation: isolate; min-height: min(92vh, 62vw); display: flex; align-items: flex-end; overflow: hidden; }
+.photo-band .band-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; z-index: -2; opacity: .9; }
+/* Faces stay clear at the top; the heading sits over the dark clothing below, then the photo fades into the section colour. */
+.band-photo::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(30,26,23,0) 0%, rgba(30,26,23,0) 48%, rgba(30,26,23,.55) 68%, rgba(30,26,23,.9) 88%, #1E1A17 100%); }
+.band-head { width: 100%; padding-bottom: clamp(2rem, 4vw, 3rem); }
+.band-head .lede { max-width: 40rem; }
+.band-body { margin-top: clamp(1.5rem, 3vw, 2.5rem); align-items: end; }
+.band-body .chart { margin-top: 0; }
+.photo-band .kicker { color: #F3E6CF; font-size: clamp(1.15rem, 1.8vw, 1.4rem); }
+.photo-band h2 { color: #fff; font-size: clamp(2.2rem, 4vw, 3.3rem); line-height: 1.06; letter-spacing: -.015em; text-shadow: 0 1px 18px rgba(0,0,0,.35); }
+.photo-band .lede { color: rgba(255,255,255,.9); font: 400 clamp(1.02rem, 1.4vw, 1.15rem)/1.65 var(--sans); }
+.photo-band .finding { border-top-color: rgba(255,255,255,.4); }
+.photo-band .finding .figure-num { color: #fff; }
+.photo-band .finding p { color: #fff; }
+.photo-band .finding .small { color: rgba(255,255,255,.82); }
+.photo-band sup.fn a { color: #F0A08A; }
+.photo-band .chart { border-top-color: rgba(255,255,255,.4); }
+.photo-band .chart-title { color: #F3E6CF; }
+.photo-band .bars .label { color: rgba(255,255,255,.8); }
+.photo-band .bars li.foot .label { color: #fff; }
+.photo-band .bars .val { color: #fff; }
+.photo-band .bars .track { background: rgba(255,255,255,.14); }
+.photo-band .bars .fill { background: rgba(201,164,92,.75); }
+.photo-band .bars li.foot .fill { background: #F7F2E8; }
+.photo-band .chart-key { color: rgba(255,255,255,.82); }
+.photo-band .chart-key i.k-foot { background: #F7F2E8; }
+.photo-band .chart-key i.k-cancer { background: rgba(201,164,92,.75); }
+.photo-band .source-note { color: rgba(255,255,255,.7); }
+@media (max-width: 700px) {
+  .band-photo { min-height: 0; display: block; }
+  .photo-band .band-img { position: relative; inset: auto; height: 72vw; object-position: 38% 25%; }
+  .band-photo::before { background: linear-gradient(180deg, rgba(30,26,23,0) 0%, rgba(30,26,23,0) 45%, #1E1A17 72vw); }
+  .band-head { margin-top: -3.5rem; position: relative; }
+}
+.band-head h2 { margin-bottom: 1rem; }
