@@ -1193,3 +1193,19 @@ main > .page-top { scroll-snap-align: start; }
 .explore-photo.js-cards .feature-card.is-in { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .explore-photo.js-cards .feature-card { opacity: 1; pointer-events: auto; transition: none; } }
 .foot-legal a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: rgba(255,255,255,.4); } .foot-legal a:hover { color: #fff; text-decoration-color: #fff; }
+
+/* ---- "Built for" links now open the statistics band (light background) ---- */
+.stats-band .built-for { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); padding: 0 0 1.1rem; border-top: 0; border-bottom: 1px solid var(--rule); justify-content: center; }
+.stats-band .built-for p { color: var(--ink-2); }
+.stats-band .built-for a { color: var(--ink); border-color: rgba(27,36,51,.35); }
+.stats-band .built-for a:hover { background: var(--ink); color: #F7F2E8; border-color: var(--ink); }
+@media (max-width: 700px) { .stats-band .built-for { flex-direction: column; align-items: center; } .stats-band .built-for ul { justify-content: center; } }
+
+/* ---- Stacked sections (desktop home page; switched on by main.js) ----
+   Each section pins once it has been fully seen, and the next one slides up over it.
+   main.js sets each section's sticky top: below the menu bar if it fits the screen,
+   otherwise so it pins only when its bottom edge reaches the bottom of the screen. */
+html.stacking main > section { position: sticky !important; }
+html.stacking main > section:not(.paper):not(.ink):not(.photo-band):not(.explore-photo):not(.hero):not(.stats-band):not(.cta-band) { background-color: var(--sand); }
+html.stacking main > section + section { box-shadow: 0 -28px 48px -30px rgba(0,0,0,.55); }
+html.stacking main > section { border-bottom: 0; }

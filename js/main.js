@@ -170,7 +170,7 @@ document.addEventListener('keydown', function (e) {
   var hero = document.querySelector('.hero-lp');
   if (!header || !hero) return;
   function update() {
-    var past = hero.getBoundingClientRect().bottom <= header.offsetHeight + 1;
+    var past = window.scrollY >= hero.offsetHeight - header.offsetHeight - 1; // hero may be pinned, so use scroll distance
     var open = nav && nav.classList.contains('open');
     header.classList.toggle('is-solid', past || open);
   }
@@ -254,4 +254,38 @@ document.addEventListener('keydown', function (e) {
       else if (!e.isIntersecting && running) { running = false; clear(); show(false); }
     });
   }, { threshold: 0.35 }).observe(section);
+})();
+
+// Stacked sections (home page, desktop): each section stays pinned once you've
+// reached its end, and the next section slides up over it. Natural scrolling is
+// untouched. Off on phones / short screens and for reduced motion.
+(function () {
+  if (!document.querySelector('.hero-lp')) return;            // home page only
+  var root = document.documentElement;
+  var mq = window.matchMedia('(min-width: 1000px) and (min-height: 600px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var sections = [].slice.call(document.querySelectorAll('main > section'));
+  var header = document.querySelector('.site-header');
+  function layout() {
+    var on = mq.matches && !reduce.matches;
+    root.classList.toggle('stacking', on);
+    sections.forEach(function (s) {
+      if (!on) { s.style.top = ''; return; }
+      var vh = window.innerHeight;
+      var bar = header ? header.offsetHeight : 72;
+      // Sections that carry their own strip under the menu bar pin at the very top.
+      var base = s.matches('.hero-lp, .photo-band.fit') ? 0 : bar;
+      var h = s.offsetHeight;
+      s.style.top = (h <= vh - base ? base : vh - h) + 'px';
+    });
+  }
+  layout();
+  window.addEventListener('resize', layout);
+  window.addEventListener('load', layout);
+  if (mq.addEventListener) { mq.addEventListener('change', layout); reduce.addEventListener('change', layout); }
+  // FAQ answers change the section's height
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function () { window.requestAnimationFrame(layout); });
+    sections.forEach(function (s) { ro.observe(s); });
+  }
 })();
