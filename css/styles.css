@@ -1155,34 +1155,6 @@ main > .page-top { scroll-snap-align: start; }
 .section.ink .faq details p strong { color: #fff; }
 .section.ink .faq summary:focus-visible { outline-color: #F3E6CF; }
 
-/* Care photo under the three Explore cards: middle-card width, softly feathered and toned
-   so it sits in the forest scene rather than looking pasted on */
-.explore-care { position: relative; width: calc((100% - 3rem) / 3); margin: 2.5rem auto 0; aspect-ratio: 4 / 3; }
-.explore-care img { width: 100%; height: 100%; object-fit: cover; display: block;
-  filter: saturate(.78) sepia(.12) contrast(.96) brightness(.97);
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); }
-.explore-care::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .14; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  -webkit-mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%);
-  mask-image: radial-gradient(ellipse 72% 70% at 50% 50%, #000 55%, transparent 100%); }
-@media (max-width: 900px) { .explore-care { width: 100%; max-width: 30rem; } }
-.explore-care img, .explore-care::after {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(180deg, transparent 0, #000 16%, #000 84%, transparent 100%);
-  mask-composite: intersect; }
-.explore-care { margin-top: 1.75rem; }
-/* Bigger care photo (35% larger than a card) */
-.explore-care { width: calc((100% - 3rem) / 3 * 1.35); margin-top: 2rem; }
-/* Feathered cards: soft edges that melt into the forest instead of hard boxes */
-.explore-photo .feature-card { border-color: transparent; box-shadow: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(90deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%), linear-gradient(180deg, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%);
-  mask-composite: intersect; }
-.explore-photo .feature-grid > * { box-shadow: none; }
-@media (max-width: 900px) { .explore-care { width: 100%; max-width: 34rem; } }
 /* Explore background: the clinician-and-patient photo, subdued under navy */
 .section.explore-photo { background: #1B2433; }
 .explore-bg { opacity: .42; object-position: 50% 62%; filter: saturate(.8); }
@@ -1193,3 +1165,19 @@ main > .page-top { scroll-snap-align: start; }
 .explore-photo.js-cards .feature-card.is-in { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) { .explore-photo.js-cards .feature-card { opacity: 1; pointer-events: auto; transition: none; } }
 .foot-legal a { color: inherit; text-decoration: underline; text-underline-offset: .2em; text-decoration-color: rgba(255,255,255,.4); } .foot-legal a:hover { color: #fff; text-decoration-color: #fff; }
+
+/* ---- "Built for" links now open the statistics band (light background) ---- */
+.stats-band .built-for { margin: 0 0 clamp(1.5rem, 3vw, 2.25rem); padding: 0 0 1.1rem; border-top: 0; border-bottom: 1px solid var(--rule); justify-content: center; }
+.stats-band .built-for p { color: var(--ink-2); }
+.stats-band .built-for a { color: var(--ink); border-color: rgba(27,36,51,.35); }
+.stats-band .built-for a:hover { background: var(--ink); color: #F7F2E8; border-color: var(--ink); }
+@media (max-width: 700px) { .stats-band .built-for { flex-direction: column; align-items: center; } .stats-band .built-for ul { justify-content: center; } }
+
+/* ---- Stacked sections (desktop home page; switched on by main.js) ----
+   Each section pins once it has been fully seen, and the next one slides up over it.
+   main.js sets each section's sticky top: below the menu bar if it fits the screen,
+   otherwise so it pins only when its bottom edge reaches the bottom of the screen. */
+html.stacking main > section { position: sticky !important; }
+html.stacking main > section:not(.paper):not(.ink):not(.photo-band):not(.explore-photo):not(.hero):not(.stats-band):not(.cta-band) { background-color: var(--sand); }
+html.stacking main > section + section { box-shadow: 0 -28px 48px -30px rgba(0,0,0,.55); }
+html.stacking main > section { border-bottom: 0; }
